@@ -1,0 +1,306 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import {
+  CheckCircle2,
+  Clock,
+  ExternalLink,
+  MapPin,
+  PhoneCall,
+  ShieldCheck,
+} from "lucide-react";
+import { SITE_CONFIG } from "@/lib/site-config";
+import { ALL_LOCATIONS } from "@/data/locations";
+import { MotionReveal } from "@/components/MotionReveal";
+import { CallPrepChecklist, WhenToCallCard } from "@/components/CallToAction";
+import { JsonLd } from "@/components/JsonLd";
+
+export const metadata: Metadata = {
+  title: "Contact Crown Concrete Schertz | Call (726) 268-9261 & Map",
+  description:
+    "Phone-only concrete contractor matching in Schertz, TX — zero web forms. Call (726) 268-9261 directly for fast local estimates and view our Schertz service map.",
+  alternates: {
+    canonical: `${SITE_CONFIG.domain}/contact`,
+  },
+};
+
+export default function ContactPage() {
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: SITE_CONFIG.domain },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Contact Us",
+        item: `${SITE_CONFIG.domain}/contact`,
+      },
+    ],
+  };
+
+  return (
+    <div className="overflow-x-hidden">
+      <JsonLd data={breadcrumbSchema} />
+
+      {/* Hero — Phone-Only, Zero Forms */}
+      <section className="relative bg-slate-950 text-white py-16 sm:py-20 arch-grid-dark overflow-hidden">
+        <div className="absolute inset-0">
+          <Image
+            src="/images/driveway.jpg"
+            alt="Call Crown Concrete Contractor Schertz TX"
+            fill
+            priority
+            className="object-cover opacity-20"
+            sizes="100vw"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-slate-950/85 to-slate-950" />
+        </div>
+
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <nav aria-label="Breadcrumb" className="text-xs text-stone-400 flex items-center gap-2 mb-6">
+            <Link href="/" className="body-link-dark">
+              Home
+            </Link>
+            <span>/</span>
+            <span className="text-stone-200">Contact Us</span>
+          </nav>
+
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
+            <div className="lg:col-span-7 space-y-5">
+              <span className="inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-amber-500/15 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-amber-300">
+                <PhoneCall className="h-3.5 w-3.5" />
+                <span>Phone-Only Direct Dispatch • No Lead Forms</span>
+              </span>
+              <h1 className="font-display text-4xl sm:text-5xl font-extrabold tracking-tight text-white">
+                Call Crown Concrete Contractor Schertz Directly
+              </h1>
+              <p className="text-base sm:text-lg text-stone-300 leading-relaxed">
+                We intentionally do not use slow web lead forms. Concrete jobs
+                depend on real-world site slope, clay conditions, gate width,
+                and demolition needs—details you can share in 90 seconds over
+                the phone to get matched right away with an independent local
+                concrete contractor serving Schertz, TX and surrounding cities.
+              </p>
+            </div>
+
+            {/* Direct Tap-to-Call Box */}
+            <div className="lg:col-span-5">
+              <div className="rounded-3xl border border-amber-400/40 bg-slate-900/95 p-7 sm:p-8 shadow-2xl space-y-5 text-center">
+                <p className="text-xs font-bold uppercase tracking-widest text-amber-400">
+                  Direct Local Matching Line
+                </p>
+                <a
+                  href={SITE_CONFIG.phoneHref}
+                  className="flex w-full items-center justify-center gap-3 rounded-2xl bg-amber-500 px-6 py-5 text-2xl sm:text-3xl font-extrabold font-mono text-slate-950 shadow-xl shadow-amber-500/25 transition-all hover:bg-amber-400 active:scale-95"
+                >
+                  <PhoneCall className="h-7 w-7" />
+                  <span>{SITE_CONFIG.phoneDisplay}</span>
+                </a>
+                <div className="space-y-2 text-sm text-stone-300 pt-1">
+                  <p className="inline-flex items-center gap-2">
+                    <Clock className="h-4 w-4 text-amber-400" />
+                    <span>{SITE_CONFIG.serviceHours}</span>
+                  </p>
+                  <p className="inline-flex items-center gap-2">
+                    <MapPin className="h-4 w-4 text-amber-400" />
+                    <span>Schertz, TX {SITE_CONFIG.zip} • Tri-County Area</span>
+                  </p>
+                </div>
+                <p className="text-xs text-stone-400 border-t border-slate-800 pt-4">
+                  Free, no-obligation on-site quotes performed by independent
+                  local concrete contractors.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Main Content: Map + Phone Prep + What Happens Next */}
+      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 space-y-12">
+        {/* Interactive Google Map + Local Dispatch Info */}
+        <MotionReveal className="grid grid-cols-1 gap-8 lg:grid-cols-12 items-stretch">
+          <div className="lg:col-span-7 overflow-hidden rounded-3xl border border-stone-200 bg-white shadow-md flex flex-col">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 px-6 py-4 bg-stone-50">
+              <div className="flex items-center gap-2">
+                <MapPin className="h-5 w-5 text-amber-700" />
+                <h2 className="font-display text-lg font-extrabold text-slate-900">
+                  Crown Concrete Contractor Schertz — Service Area Map
+                </h2>
+              </div>
+              <a
+                href={SITE_CONFIG.mapShareUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="body-link text-xs inline-flex items-center gap-1"
+              >
+                <span>Open in Google Maps</span>
+                <ExternalLink className="h-3.5 w-3.5" />
+              </a>
+            </div>
+            <div className="flex-1 min-h-[380px]">
+              <iframe
+                title="Crown Concrete Contractor Schertz Interactive Map"
+                src={SITE_CONFIG.mapEmbedUrl}
+                width="100%"
+                height="100%"
+                style={{ minHeight: "380px" }}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                className="block w-full h-full border-0"
+              />
+            </div>
+          </div>
+
+          <div className="lg:col-span-5 rounded-3xl border border-stone-200 bg-white p-6 sm:p-8 shadow-xs flex flex-col justify-between space-y-6">
+            <div className="space-y-4">
+              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-700">
+                <ShieldCheck className="h-4 w-4" />
+                <span>What Happens When You Call</span>
+              </div>
+              <h2 className="font-display text-2xl font-extrabold text-slate-900">
+                Fast 3-Step Phone Matching
+              </h2>
+              <ol className="space-y-4 text-sm text-slate-700">
+                <li className="flex items-start gap-3">
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-slate-900 text-xs font-bold text-amber-400">
+                    1
+                  </span>
+                  <span>
+                    <strong>90-Second Scope Call:</strong> Tell us whether you
+                    need{" "}
+                    <Link href="/services/concrete-driveways" className="body-link">
+                      concrete driveways
+                    </Link>
+                    ,{" "}
+                    <Link href="/services/concrete-patios" className="body-link">
+                      concrete patios
+                    </Link>
+                    ,{" "}
+                    <Link href="/services/concrete-slabs" className="body-link">
+                      concrete slabs
+                    </Link>
+                    ,{" "}
+                    <Link href="/services/concrete-repair" className="body-link">
+                      concrete repair
+                    </Link>
+                    , or{" "}
+                    <Link href="/services/commercial-concrete" className="body-link">
+                      commercial concrete
+                    </Link>
+                    .
+                  </span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-slate-900 text-xs font-bold text-amber-400">
+                    2
+                  </span>
+                  <span>
+                    <strong>Local Contractor Match:</strong> We match your job
+                    with an independent local contractor actively serving
+                    Schertz and nearby Tri-County cities.
+                  </span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-slate-900 text-xs font-bold text-amber-400">
+                    3
+                  </span>
+                  <span>
+                    <strong>On-Site Measurement &amp; Quote:</strong> The
+                    contractor inspects your subgrade, drainage, and access in
+                    person and provides a clear written estimate—zero obligation.
+                  </span>
+                </li>
+              </ol>
+            </div>
+
+            <div className="rounded-2xl bg-stone-50 border border-stone-200 p-4 space-y-2 text-xs text-slate-600">
+              <p className="font-bold text-slate-900">
+                Municipal Permit Check for Schertz Properties:
+              </p>
+              <p>
+                Planning a street apron, public sidewalk, or permitted building
+                slab? Confirm municipal right-of-way guidelines via the{" "}
+                <a
+                  href="https://www.schertz.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="body-link inline-flex items-center gap-1"
+                >
+                  <span>City of Schertz</span>
+                  <ExternalLink className="h-3 w-3" />
+                </a>{" "}
+                or ask your matched contractor during the walkthrough.
+              </p>
+            </div>
+          </div>
+        </MotionReveal>
+
+        {/* When to Call + Caller Prep */}
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
+          <WhenToCallCard
+            title="When You Should Call a Concrete Professional Right Away"
+            signs={[
+              "Deep driveway or sidewalk cracks are letting stormwater erode clay soil underneath the slab.",
+              "Uneven sidewalk panels or sinking garage transitions have created obvious safety trip hazards.",
+              "You received an HOA architectural deadline or municipal sidewalk repair notice.",
+              "Backyard rain puddles are sloping backward toward your home's brick ledge or foundation.",
+              "Heavy trucks have crushed a commercial dumpster pad, loading dock apron, or curb gutter.",
+            ]}
+          />
+          <CallPrepChecklist
+            title="6 Quick Details to Have Ready Before Calling"
+            items={[
+              "Your city & neighborhood (Schertz, Cibolo, Universal City, Selma, Live Oak, or New Braunfels).",
+              "Project type (new pour, tear-out replacement, extension, repair, resurfacing, or commercial).",
+              "Approximate dimensions in feet (even rough paced estimates work great).",
+              "Whether old cracked concrete, asphalt, or tree roots need removal first.",
+              "Any heavy load needs: diesel trucks, RV/boat trailers, hot tubs, pergolas, or steel shops.",
+              "Backyard gate width (36\" single vs. double drive gate) or overhead clearance notes.",
+            ]}
+          />
+        </div>
+
+        {/* Service Coverage Links */}
+        <MotionReveal className="rounded-3xl border border-stone-200 bg-white p-6 sm:p-10 space-y-5">
+          <div className="flex items-center gap-2">
+            <CheckCircle2 className="h-5 w-5 text-amber-700" />
+            <h2 className="font-display text-2xl font-extrabold text-slate-900">
+              Cities Covered From Our Schertz Phone Dispatch
+            </h2>
+          </div>
+          <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+            Our phone line serves Schertz (78154) plus every surrounding
+            community in Guadalupe, Bexar, and Comal counties. View local city
+            guides below or call{" "}
+            <a href={SITE_CONFIG.phoneHref} className="body-link font-mono">
+              {SITE_CONFIG.phoneDisplay}
+            </a>{" "}
+            directly:
+          </p>
+          <div className="flex flex-wrap gap-3 text-sm">
+            <Link href="/" className="body-link">
+              Schertz, TX (Home Hub)
+            </Link>
+            {ALL_LOCATIONS.map((loc) => (
+              <Link
+                key={loc.slug}
+                href={`/locations/${loc.slug}`}
+                className="body-link"
+              >
+                {loc.city}, {loc.state} ({loc.zipCodes})
+              </Link>
+            ))}
+            <Link href="/locations" className="body-link">
+              All Service Areas
+            </Link>
+            <Link href="/faq" className="body-link">
+              Read Concrete FAQ
+            </Link>
+          </div>
+        </MotionReveal>
+      </section>
+    </div>
+  );
+}
