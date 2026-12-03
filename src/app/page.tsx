@@ -43,17 +43,17 @@ export default function HomePage() {
   return (
     <div className="overflow-x-hidden">
       {/* HERO SECTION */}
-      <section className="relative bg-slate-950 text-white arch-grid-dark overflow-hidden">
+      <section className="relative bg-slate-950 text-white overflow-hidden">
         <div className="absolute inset-0">
           <Image
             src="/images/hero-concrete.jpg"
             alt="Local Schertz TX concrete contractors pouring steel-reinforced concrete"
             fill
             priority
-            className="object-cover opacity-25"
+            className="object-cover object-center"
             sizes="100vw"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/90 to-slate-950/60" />
+          <div className="absolute inset-0 bg-gradient-to-r from-slate-950/78 via-slate-950/52 to-slate-950/30" />
         </div>
 
         <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-22 lg:px-8 lg:py-26">
@@ -313,8 +313,18 @@ export default function HomePage() {
       </section>
 
       {/* NEARBY LOCATIONS SHOWCASE */}
-      <section className="bg-slate-900 text-white py-16 sm:py-20 arch-grid-dark">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="relative bg-slate-900 text-white py-16 sm:py-20 overflow-hidden">
+        <div className="absolute inset-0">
+          <Image
+            src="/images/texas-home.jpg"
+            alt="Tri-County Texas homes served around Schertz TX"
+            fill
+            className="object-cover object-center"
+            sizes="100vw"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-slate-950/78 via-slate-950/68 to-slate-950/80" />
+        </div>
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <MotionReveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
             <div className="space-y-3 max-w-2xl">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/30 bg-amber-500/10 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-amber-300">

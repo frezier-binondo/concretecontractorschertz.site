@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 import { AlertTriangle, CheckCircle2, ClipboardCheck, PhoneCall } from "lucide-react";
 import { SITE_CONFIG } from "@/lib/site-config";
 import { BodyLink, ExternalBodyLink } from "./BodyLinks";
@@ -44,22 +45,34 @@ export function RichParagraph({
 export function PhoneCallBanner({
   heading = "Ready to Talk Through Your Schertz Concrete Project?",
   subheading = "Skip multi-day web forms. Call Crown Concrete Contractor Schertz directly to get matched with an independent local concrete pro for a fast, no-obligation estimate.",
+  backgroundImage = "/images/slab-pouring.jpg",
 }: {
   heading?: string;
   subheading?: string;
+  backgroundImage?: string;
 }) {
   return (
-    <section className="relative overflow-hidden rounded-3xl bg-slate-950 px-6 py-12 text-white shadow-2xl sm:px-12 arch-grid-dark border border-slate-800">
+    <section className="relative overflow-hidden rounded-3xl bg-slate-950 px-6 py-12 text-white shadow-2xl sm:px-12 border border-slate-800">
+      <div className="absolute inset-0">
+        <Image
+          src={backgroundImage}
+          alt="Concrete finishing crew in Schertz, TX"
+          fill
+          className="object-cover object-center"
+          sizes="(max-width: 1280px) 100vw, 1200px"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-slate-950/82 via-slate-950/62 to-slate-950/42" />
+      </div>
       <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-amber-500/20 blur-3xl" />
       <div className="relative mx-auto flex max-w-4xl flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
         <div className="space-y-3 max-w-2xl">
-          <span className="inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-amber-500/10 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-amber-300">
+          <span className="inline-flex items-center gap-2 rounded-full border border-amber-400/45 bg-slate-950/60 backdrop-blur-xs px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-amber-300">
             Phone-Only Direct Dispatch • Zero Forms
           </span>
-          <h2 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+          <h2 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-white drop-shadow-sm">
             {heading}
           </h2>
-          <p className="text-sm sm:text-base text-stone-300 leading-relaxed">
+          <p className="text-sm sm:text-base text-stone-100 leading-relaxed drop-shadow-xs">
             {subheading}
           </p>
         </div>
@@ -67,12 +80,12 @@ export function PhoneCallBanner({
         <div className="flex flex-col items-stretch sm:items-center gap-2.5 shrink-0 w-full sm:w-auto">
           <a
             href={SITE_CONFIG.phoneHref}
-            className="inline-flex items-center justify-center gap-3 rounded-2xl bg-amber-500 px-8 py-4 text-lg font-extrabold text-slate-950 shadow-xl shadow-amber-500/20 transition-all hover:bg-amber-400 hover:-translate-y-0.5"
+            className="inline-flex items-center justify-center gap-3 rounded-2xl bg-amber-500 px-8 py-4 text-lg font-extrabold text-slate-950 shadow-xl shadow-slate-950/40 transition-all hover:bg-amber-400 hover:-translate-y-0.5"
           >
             <PhoneCall className="h-5 w-5" />
             <span className="font-mono">{SITE_CONFIG.phoneDisplay}</span>
           </a>
-          <span className="text-center text-xs text-stone-400">
+          <span className="text-center text-xs font-medium text-stone-200 drop-shadow-xs">
             {SITE_CONFIG.serviceHours}
           </span>
         </div>

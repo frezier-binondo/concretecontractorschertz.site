@@ -104,17 +104,17 @@ export default async function ServiceDetailPage({
       <JsonLd data={breadcrumbSchema} />
 
       {/* Hero Section */}
-      <section className="relative bg-slate-950 text-white py-14 sm:py-20 arch-grid-dark overflow-hidden">
+      <section className="relative bg-slate-950 text-white py-14 sm:py-22 overflow-hidden">
         <div className="absolute inset-0">
           <Image
             src={service.heroImage}
             alt={service.heroImageAlt}
             fill
             priority
-            className="object-cover opacity-25"
+            className="object-cover object-center"
             sizes="100vw"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/90 to-slate-950/65" />
+          <div className="absolute inset-0 bg-gradient-to-r from-slate-950/78 via-slate-950/52 to-slate-950/30" />
         </div>
 
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

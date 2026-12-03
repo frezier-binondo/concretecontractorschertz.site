@@ -73,17 +73,17 @@ export default async function BlogPostPage({
       <JsonLd data={articleSchema} />
 
       {/* Article Header */}
-      <section className="relative bg-slate-950 text-white py-14 sm:py-20 arch-grid-dark overflow-hidden">
+      <section className="relative bg-slate-950 text-white py-14 sm:py-22 overflow-hidden">
         <div className="absolute inset-0">
           <Image
             src={post.heroImage}
             alt={post.heroImageAlt}
             fill
             priority
-            className="object-cover opacity-25"
+            className="object-cover object-center"
             sizes="100vw"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-slate-950/85 via-slate-950/90 to-slate-950" />
+          <div className="absolute inset-0 bg-gradient-to-r from-slate-950/80 via-slate-950/56 to-slate-950/32" />
         </div>
 
         <div className="relative mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 space-y-5">

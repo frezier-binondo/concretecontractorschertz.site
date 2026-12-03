@@ -40,17 +40,17 @@ export default function FaqPage() {
       <JsonLd data={faqSchema} />
 
       {/* Hero */}
-      <section className="relative bg-slate-950 text-white py-16 sm:py-20 arch-grid-dark overflow-hidden">
+      <section className="relative bg-slate-950 text-white py-16 sm:py-22 overflow-hidden">
         <div className="absolute inset-0">
           <Image
             src="/images/patio.jpg"
             alt="Frequently asked concrete questions for Schertz TX homeowners"
             fill
             priority
-            className="object-cover opacity-20"
+            className="object-cover object-center"
             sizes="100vw"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-slate-950/85 to-slate-950" />
+          <div className="absolute inset-0 bg-gradient-to-r from-slate-950/78 via-slate-950/52 to-slate-950/28" />
         </div>
 
         <div className="relative mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 space-y-5">
