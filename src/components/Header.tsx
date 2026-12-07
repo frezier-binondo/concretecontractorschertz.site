@@ -554,7 +554,7 @@ export function Header() {
               <span>Tap to Call {SITE_CONFIG.phoneDisplay}</span>
             </a>
             <p className="mt-2 text-center text-xs text-slate-500">
-              Phone-Only Service — Direct Local Concrete Estimates, Zero Forms
+              Direct Local Concrete Estimates — Call or Request Online
             </p>
           </div>
         </div>

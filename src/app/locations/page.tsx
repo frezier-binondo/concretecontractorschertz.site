@@ -13,6 +13,7 @@ import {
   WhenToCallCard,
 } from "@/components/CallToAction";
 import { JsonLd } from "@/components/JsonLd";
+import { QuoteForm } from "@/components/QuoteForm";
 
 export const metadata: Metadata = {
   title: LOCATIONS_HUB_CONTENT.metaTitle,
@@ -257,6 +258,36 @@ export default function LocationsHubPage() {
           <WhenToCallCard signs={LOCATIONS_HUB_CONTENT.whenToCall} />
           <CallPrepChecklist items={LOCATIONS_HUB_CONTENT.callerChecklist} />
         </div>
+
+        {/* Service Area Quote Request Form */}
+        <MotionReveal className="grid grid-cols-1 gap-8 lg:grid-cols-12 items-start">
+          <div className="lg:col-span-5 space-y-4">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-amber-900">
+              <MapPin className="h-3.5 w-3.5" />
+              <span>Tri-County Free Estimate</span>
+            </span>
+            <h2 className="font-display text-3xl font-extrabold text-slate-900">
+              Request a Local Concrete Quote in Your City
+            </h2>
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+              Serving Schertz, Cibolo, Universal City, Selma, Live Oak, New
+              Braunfels, and surrounding neighborhoods. Fill out the quick form
+              or call{" "}
+              <a href={SITE_CONFIG.phoneHref} className="body-link font-mono">
+                {SITE_CONFIG.phoneDisplay}
+              </a>{" "}
+              directly to get matched with an independent local contractor.
+            </p>
+          </div>
+          <div className="lg:col-span-7">
+            <QuoteForm
+              defaultCity="Schertz, TX"
+              sourcePage="Locations Hub"
+              heading="Get Matched With a Local Concrete Pro"
+              subheading="Select your city and project type for a fast, no-obligation estimate."
+            />
+          </div>
+        </MotionReveal>
 
         <PhoneCallBanner
           heading="Don't See Your Subdivision Listed? Give Us a Quick Call."

@@ -44,7 +44,7 @@ export function RichParagraph({
 
 export function PhoneCallBanner({
   heading = "Ready to Talk Through Your Schertz Concrete Project?",
-  subheading = "Skip multi-day web forms. Call Crown Concrete Contractor Schertz directly to get matched with an independent local concrete pro for a fast, no-obligation estimate.",
+  subheading = "Call Crown Concrete Contractor Schertz directly or request a quote online to get matched with an independent local concrete pro for a fast, no-obligation estimate.",
   backgroundImage = "/images/slab-pouring.jpg",
 }: {
   heading?: string;
@@ -67,7 +67,7 @@ export function PhoneCallBanner({
       <div className="relative mx-auto flex max-w-4xl flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
         <div className="space-y-3 max-w-2xl">
           <span className="inline-flex items-center gap-2 rounded-full border border-amber-400/45 bg-slate-950/60 backdrop-blur-xs px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-amber-300">
-            Phone-Only Direct Dispatch • Zero Forms
+            Fast Local Dispatch • Free Estimates
           </span>
           <h2 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-white drop-shadow-sm">
             {heading}

@@ -8,13 +8,13 @@ export interface FaqItem {
 
 export const FAQ_ITEMS: FaqItem[] = [
   {
-    question: "How does Crown Concrete Contractor Schertz work—and why are there no web lead forms?",
+    question: "How does Crown Concrete Contractor Schertz work—can I call or request a quote online?",
     plainAnswer:
-      "Crown Concrete Contractor Schertz is a phone-only local contractor matching service. When you call (726) 268-9261, we gather your project basics in under two minutes and connect you directly with a vetted, independent concrete contractor serving Schertz and nearby cities for a free, no-obligation on-site estimate. Skipping web forms eliminates spam, multi-day email delays, and miscommunication about yard slope, access, or slab condition.",
+      "Crown Concrete Contractor Schertz is a local contractor matching service. You can either call (726) 268-9261 directly for immediate assistance or submit a quick quote request form on our Homepage, Location pages, or Contact page. We match your scope with a vetted, independent local concrete contractor serving Schertz and nearby Tri-County cities for a free, no-obligation on-site estimate.",
     answer: [
       {
         type: "text",
-        text: "Crown Concrete Contractor Schertz is a phone-only local contractor matching service. All concrete work is performed by independent, local concrete contractors—not by our referral service. When you call (726) 268-9261, we listen to your scope in under two minutes and match you directly with an independent pro serving Schertz, ",
+        text: "Crown Concrete Contractor Schertz is a local contractor matching service. All concrete work is performed by independent, local concrete contractors—not by our referral service. You can either call (726) 268-9261 directly or submit a quick quote request on our homepage, ",
       },
       {
         type: "internal",
@@ -23,7 +23,16 @@ export const FAQ_ITEMS: FaqItem[] = [
       },
       {
         type: "text",
-        text: ", or nearby Tri-County cities for a free, no-obligation on-site quote. Operating strictly by phone eliminates form spam, third-party call centers, and multi-day delays.",
+        text: " and nearby location pages, or our ",
+      },
+      {
+        type: "internal",
+        text: "Contact Us",
+        href: "/contact",
+      },
+      {
+        type: "text",
+        text: " page to get matched with an independent local pro for a free, no-obligation on-site estimate.",
       },
     ],
   },

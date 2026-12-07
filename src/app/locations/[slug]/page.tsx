@@ -14,6 +14,7 @@ import {
   WhenToCallCard,
 } from "@/components/CallToAction";
 import { JsonLd } from "@/components/JsonLd";
+import { QuoteForm } from "@/components/QuoteForm";
 
 export function generateStaticParams() {
   return ALL_LOCATIONS.map((loc) => ({ slug: loc.slug }));
@@ -186,6 +187,45 @@ export default async function LocationDetailPage({
 
       {/* Main Content */}
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 space-y-12">
+        {/* City-Specific Quote Request Form */}
+        <MotionReveal className="grid grid-cols-1 gap-8 lg:grid-cols-12 items-start">
+          <div className="lg:col-span-5 space-y-4">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-amber-900">
+              <MapPin className="h-3.5 w-3.5" />
+              <span>{location.city}, {location.state} • Free Quote</span>
+            </span>
+            <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">
+              Request a Concrete Quote in {location.city}, TX
+            </h2>
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+              Submit your project details below for local contractor matching in{" "}
+              {location.city} ({location.zipCodes}), or call{" "}
+              <a href={SITE_CONFIG.phoneHref} className="body-link font-mono">
+                {SITE_CONFIG.phoneDisplay}
+              </a>{" "}
+              directly to speak with a specialist right now.
+            </p>
+            <div className="rounded-2xl border border-stone-200 bg-white p-5 space-y-2 text-xs sm:text-sm text-slate-600">
+              <p className="font-bold text-slate-900">
+                What happens after you submit:
+              </p>
+              <p>
+                Your request is sent immediately for local matching with an
+                independent contractor serving {location.city} and nearby{" "}
+                {location.county} neighborhoods for a free on-site walkthrough.
+              </p>
+            </div>
+          </div>
+          <div className="lg:col-span-7">
+            <QuoteForm
+              defaultCity={`${location.city}, ${location.state}`}
+              sourcePage={`Location: ${location.city}, ${location.state}`}
+              heading={`Free Concrete Estimate in ${location.city}, TX`}
+              subheading={`Tell us about your ${location.city} project or call ${SITE_CONFIG.phoneDisplay}.`}
+            />
+          </div>
+        </MotionReveal>
+
         {/* Problem & Call Prep */}
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
           <WhenToCallCard

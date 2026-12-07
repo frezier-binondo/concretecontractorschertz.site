@@ -14,7 +14,7 @@ export const HOME_CONTENT: {
     "Call (726) 268-9261 to connect directly with trusted concrete contractors in Schertz, TX. Driveways, patios, stamped concrete, slabs, foundations & repairs.",
   h1: "Concrete Contractors in Schertz, TX",
   heroSubheadline:
-    "Phone-only local matching connecting Schertz homeowners, builders, and commercial managers directly with vetted independent concrete crews for driveways, patios, slabs, foundations, and repairs. Zero web forms—call (726) 268-9261 now.",
+    "Fast local contractor matching connecting Schertz homeowners, builders, and commercial managers with vetted independent concrete crews for driveways, patios, slabs, foundations, and repairs. Request a free quote online or call (726) 268-9261 now.",
   whenToCall: [
     "Driveway or walkway cracks have opened wider than 1/4 inch, letting rainwater saturate and wash out the clay base beneath your slab.",
     "Sunken sidewalk squares or tilted garage aprons create trip hazards, scraping car bumpers, or HOA / city right-of-way violation notices.",

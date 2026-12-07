@@ -36,10 +36,10 @@ export function Footer() {
               <CrownLogo variant="dark" />
             </Link>
             <p className="text-sm leading-relaxed text-stone-400">
-              Fast, phone-only local concrete contractor matching for homeowners,
-              builders, and commercial properties across Schertz, TX and the
-              Northeast San Antonio I-35 corridor. No forms, no waiting — just
-              one quick call to speak directly with a local concrete specialist.
+              Fast local concrete contractor matching for homeowners, builders,
+              and commercial properties across Schertz, TX and the Northeast San
+              Antonio I-35 corridor. Call directly or submit a quick quote
+              request to connect with a local concrete specialist.
             </p>
 
             <div className="rounded-2xl border border-amber-500/30 bg-slate-900/90 p-5 space-y-3">

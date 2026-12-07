@@ -3,7 +3,6 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
-  CheckCircle2,
   Clock,
   MapPin,
   PhoneCall,
@@ -24,6 +23,7 @@ import {
   RichParagraph,
   WhenToCallCard,
 } from "@/components/CallToAction";
+import { QuoteForm } from "@/components/QuoteForm";
 
 export const metadata: Metadata = {
   title: HOME_CONTENT.metaTitle,
@@ -61,7 +61,7 @@ export default function HomePage() {
             <MotionReveal className="lg:col-span-7 space-y-6">
               <div className="inline-flex items-center gap-2 rounded-full border border-amber-400/35 bg-amber-500/15 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-amber-300">
                 <Sparkles className="h-3.5 w-3.5" />
-                <span>Schertz, TX (78154) • Phone-Only Local Concrete Matching</span>
+                <span>Schertz, TX (78154) • Local Concrete Contractor Matching</span>
               </div>
 
               <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.08] text-white">
@@ -94,7 +94,7 @@ export default function HomePage() {
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-4 text-xs sm:text-sm text-stone-300">
                 <div className="flex items-center gap-2">
                   <ShieldCheck className="h-4 w-4 text-amber-400 shrink-0" />
-                  <span>Zero Forms — Direct Phone Match</span>
+                  <span>Direct Phone or Fast Online Quote</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <Clock className="h-4 w-4 text-amber-400 shrink-0" />
@@ -107,58 +107,16 @@ export default function HomePage() {
               </div>
             </MotionReveal>
 
-            {/* Quick-Scan Phone Dispatch Card (NO FORMS) */}
+            {/* Instant Free Quote Form */}
             <MotionReveal delay={0.12} className="lg:col-span-5">
-              <div className="rounded-3xl border border-slate-700/80 bg-slate-900/90 p-6 sm:p-8 shadow-2xl backdrop-blur-md space-y-5">
-                <div className="flex items-center justify-between border-b border-slate-800 pb-4">
-                  <div>
-                    <p className="text-xs font-bold uppercase tracking-wider text-amber-400">
-                      Instant Local Dispatch
-                    </p>
-                    <h2 className="font-display text-xl font-bold text-white mt-0.5">
-                      Talk to a Concrete Specialist
-                    </h2>
-                  </div>
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-500/15 text-amber-400 ring-1 ring-amber-400/30">
-                    <PhoneCall className="h-6 w-6" />
-                  </div>
-                </div>
-
-                <ul className="space-y-3 text-sm text-stone-300">
-                  <li className="flex items-start gap-2.5">
-                    <CheckCircle2 className="h-4 w-4 text-amber-400 shrink-0 mt-0.5" />
-                    <span>
-                      <strong className="text-white">No lead forms or inbox delays:</strong>{" "}
-                      describe your driveway, patio, slab, or repair in 2 minutes.
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-2.5">
-                    <CheckCircle2 className="h-4 w-4 text-amber-400 shrink-0 mt-0.5" />
-                    <span>
-                      <strong className="text-white">Clay-soil local pros:</strong> matched
-                      with independent crews experienced in Schertz &amp; Tri-County clay.
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-2.5">
-                    <CheckCircle2 className="h-4 w-4 text-amber-400 shrink-0 mt-0.5" />
-                    <span>
-                      <strong className="text-white">Residential &amp; Commercial:</strong>{" "}
-                      patios and driveways up to I-35 warehouse floors and ADA ramps.
-                    </span>
-                  </li>
-                </ul>
-
-                <div className="rounded-2xl bg-slate-950/80 p-4 border border-slate-800 text-center space-y-2">
-                  <p className="text-xs text-stone-400">Tap to call directly from mobile:</p>
-                  <a
-                    href={SITE_CONFIG.phoneHref}
-                    className="block font-mono text-2xl sm:text-3xl font-extrabold text-amber-400 underline decoration-amber-400/70 underline-offset-4 hover:text-amber-300"
-                  >
-                    {SITE_CONFIG.phoneDisplay}
-                  </a>
-                  <p className="text-[11px] text-stone-400">{SITE_CONFIG.serviceHours}</p>
-                </div>
-              </div>
+              <QuoteForm
+                defaultCity="Schertz, TX"
+                sourcePage="Homepage"
+                heading="Request a Free Schertz Quote"
+                subheading="Send your concrete project details or tap (726) 268-9261 to speak directly with a local specialist."
+                variant="dark"
+                compact
+              />
             </MotionReveal>
           </div>
         </div>
